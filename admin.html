@@ -4,103 +4,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KIEV RP — OWNER PANEL</title>
+<title>KIEV RP | OWNER PANEL</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f4f6fb;font-family:Arial,sans-serif}
-header{padding:24px;background:#141e35;border-bottom:2px solid #ffd34e}
-h1{margin:0;color:#ffd34e}
-main{max-width:850px;margin:35px auto;padding:20px}
-.card{background:#141e35;border:1px solid #293b5d;border-radius:14px;padding:22px;margin-bottom:20px}
-input,button{padding:13px;border-radius:8px;border:0;margin:6px 0;width:100%}
-input{background:#202d46;color:white;border:1px solid #405274}
-button{background:#ffd34e;color:#111827;font-weight:bold;cursor:pointer}
-button.secondary{background:#263653;color:white}
+body{
+ margin:0;
+ background:#080e1d;
+ color:#f5f7fc;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111d35;
+ padding:22px;
+ border-bottom:2px solid #ffd34e;
+}
+header h1{margin:0;color:#ffd34e}
+header small{color:#aab7ce}
+main{max-width:900px;margin:35px auto;padding:18px}
+.card{
+ background:#121f38;
+ border:1px solid #2a3e60;
+ border-radius:14px;
+ padding:24px;
+ margin-bottom:20px;
+}
+h2,h3{color:#ffd34e}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ background:#202f4c;
+ border:1px solid #405779;
+ border-radius:8px;
+ color:white;
+}
+button{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border:0;
+ border-radius:8px;
+ background:#ffd34e;
+ color:#101827;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.secondary{
+ background:#263a5b;
+ color:white;
+}
+button:disabled{opacity:.5}
 .hidden{display:none}
-small{color:#aab7ce}
+#message{color:#ffd34e;white-space:pre-wrap}
+.status{color:#7ee0a1}
+footer{text-align:center;color:#8292ad;padding:25px}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>KIEV RP</h1>
-<small>OWNER CONTROL CENTER</small>
+ <h1>KIEV RP</h1>
+ <small>OWNER CONTROL CENTER</small>
 </header>
+
 <main>
+
 <section class="card" id="login">
-<h2>Вход владельца</h2>
-<input id="email" type="email" placeholder="Email владельца">
-<input id="password" type="password" placeholder="Пароль">
-<button id="loginBtn">ВОЙТИ</button>
-<p id="message"></p>
+ <h2>Вход владельца</h2>
+ <p>Авторизация администратора проекта KIEV RP.</p>
+
+ <input id="email" type="email"
+ placeholder="Email владельца" autocomplete="username">
+
+ <input id="password" type="password"
+ placeholder="Пароль" autocomplete="current-password">
+
+ <button id="loginBtn">ВОЙТИ В ПАНЕЛЬ</button>
+ <p id="message"></p>
 </section>
 
-<section class="hidden" id="dashboard">
-<div class="card">
-<h2>Панель владельца</h2>
-<p>Добро пожаловать, Owner_Kiev RP</p>
-<p id="status">Проверка доступа...</p>
-</div>
-<div class="card">
-<h3>Управление проектом</h3>
-<button class="secondary" onclick="alert('Раздел новостей подключим следующим шагом')">Новости</button>
-<button class="secondary" onclick="alert('Раздел заявок подключим следующим шагом')">Заявки</button>
-<button class="secondary" onclick="alert('Раздел игроков подключим следующим шагом')">Игроки</button>
-<button id="logoutBtn">ВЫЙТИ</button>
-</div>
+<section id="dashboard" class="hidden">
+
+ <div class="card">
+  <h2>Панель владельца</h2>
+  <h3>Owner_Kiev RP</h3>
+  <p class="status" id="status">Доступ подтверждён</p>
+  <p>Добро пожаловать в систему управления KIEV RP.</p>
+ </div>
+
+ <div class="card">
+  <h3>Управление проектом</h3>
+  <button class="secondary" data-section="news">НОВОСТИ</button>
+  <button class="secondary" data-section="applications">ЗАЯВКИ</button>
+  <button class="secondary" data-section="players">ИГРОКИ</button>
+ </div>
+
+ <section class="card hidden" id="news">
+  <h3>Новости</h3>
+  <p>Раздел новостей будет подключён следующим этапом.</p>
+ </section>
+
+ <section class="card hidden" id="applications">
+  <h3>Заявки</h3>
+  <p>Раздел заявок будет подключён следующим этапом.</p>
+ </section>
+
+ <section class="card hidden" id="players">
+  <h3>Игроки</h3>
+  <p>Раздел игроков будет подключён следующим этапом.</p>
+ </section>
+
+ <div class="card">
+  <button id="logoutBtn">ВЫЙТИ ИЗ АККАУНТА</button>
+ </div>
+
 </section>
 </main>
+
+<footer>KIEV RP © 2026 | OWNER PANEL</footer>
 
 <script type="module">
 import { createClient } from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-const SUPABASE_URL = 'https://fhosncpkzdcvfvxecqeu.supabase.co';
+// SUPABASE SETTINGS
+const SUPABASE_URL =
+'https://fhosncpkzdcvfvxecqeu.supabase.co';
+
+// ВСТАВЬ СВОЙ sb_publishable_ КЛЮЧ
 const SUPABASE_KEY = 'IEVIET_PUBLISHABLE_KEY';
 
-const supabase = createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 const login = document.getElementById('login');
 const dashboard = document.getElementById('dashboard');
 const message = document.getElementById('message');
 
 async function checkOwner(){
-  const {data:{user}} = await supabase.auth.getUser();
-  if(!user) return;
+ const {data:{user},error:userError} =
+  await supabase.auth.getUser();
 
-  const {data,error} = await supabase
-    .from('kiev_owners')
-    .select('owner_name')
-    .eq('user_id',user.id)
-    .maybeSingle();
+ if(userError || !user) return false;
 
-  if(error || !data){
-    message.textContent='Нет доступа владельца.';
-    return;
-  }
+ const {data,error} = await supabase
+  .from('kiev_owners')
+  .select('owner_name')
+  .eq('user_id',user.id)
+  .maybeSingle();
 
-  login.classList.add('hidden');
-  dashboard.classList.remove('hidden');
-  document.getElementById('status').textContent =
-    'Авторизован: '+data.owner_name;
+ if(error || !data){
+  await supabase.auth.signOut();
+  message.textContent =
+   'Доступ запрещён. Аккаунт не является владельцем.';
+  return false;
+ }
+
+ login.classList.add('hidden');
+ dashboard.classList.remove('hidden');
+
+ document.getElementById('status').textContent =
+  'Авторизован: '+data.owner_name;
+
+ return true;
 }
 
-document.getElementById('loginBtn').onclick=async()=>{
-  message.textContent='Проверка...';
-  const {error}=await supabase.auth.signInWithPassword({
-    email:document.getElementById('email').value,
-    password:document.getElementById('password').value
-  });
-  if(error){message.textContent=error.message;return;}
-  await checkOwner();
-};
+document.getElementById('loginBtn').onclick =
+ async function(){
+  message.textContent='Проверка данных...';
+  this.disabled=true;
 
-document.getElementById('logoutBtn').onclick=async()=>{
+  try{
+   const {error} = await supabase.auth.signInWithPassword({
+    email:document.getElementById('email').value.trim(),
+    password:document.getElementById('password').value
+   });
+
+   if(error){
+    message.textContent='Ошибка входа: '+error.message;
+    return;
+   }
+
+   await checkOwner();
+  }catch(error){
+   message.textContent='Ошибка подключения: '+error.message;
+  }finally{
+   this.disabled=false;
+  }
+ };
+
+document.getElementById('logoutBtn').onclick =
+ async function(){
   await supabase.auth.signOut();
   dashboard.classList.add('hidden');
   login.classList.remove('hidden');
-};
+  message.textContent='Вы вышли из аккаунта.';
+ };
 
-checkOwner();
+document.querySelectorAll('[data-section]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.querySelectorAll('#dashboard section').forEach(section=>{
+   section.classList.add('hidden');
+  });
+
+  document.getElementById(button.dataset.section)
+   .classList.remove('hidden');
+ });
+});
+
+await checkOwner();
 </script>
+
 </body>
 </html>
