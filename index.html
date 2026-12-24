@@ -9,7 +9,7 @@
 :root{--bg:#0b0e16;--panel:#141a27;--panel2:#1b2333;--text:#f4f6fb;--muted:#a7b0c2;--blue:#3478f6;--yellow:#ffd34e;--line:rgba(255,255,255,.09)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
 header{position:sticky;top:0;z-index:5;background:rgba(11,14,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3478f6,#ffd34e);display:grid;place-items:center;color:#10131d;font-weight:1000;font-size:17px}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.menu{display:none;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:9px;padding:9px 12px}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3478f6,#ffd34e);display:grid;place-items:center;color:#10131d;font-weight:1000;font-size:17px}.links{display:flex;gap:26px;color:var(--muted);font-size:14px}.links a:hover{color:white}.menu{display:none;background:var(--panel2);border:1px solid var(--line);color:white;border-radius:9px;padding:9px 12px}.lang-select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}
 .hero{min-height:620px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 35%,rgba(52,120,246,.24),transparent 42%),radial-gradient(ellipse at 18% 85%,rgba(255,211,78,.10),transparent 36%)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 4%,rgba(11,14,22,.82) 50%,rgba(11,14,22,.28)),repeating-linear-gradient(135deg,transparent 0 38px,rgba(255,255,255,.018) 39px 40px);pointer-events:none}.hero-inner{position:relative;z-index:1;max-width:700px;padding:90px 0}.eyebrow{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,88px);line-height:.98;margin:18px 0;font-weight:1000;letter-spacing:-3px}.hero h1 span{color:var(--yellow)}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:590px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 21px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--blue);border-color:var(--blue)}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:54px;max-width:590px}.stat{padding:17px;background:rgba(20,26,39,.78);border:1px solid var(--line);border-radius:13px}.stat strong{display:block;font-size:23px}.stat small{color:var(--muted)}
 section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.kicker{font-size:11px;color:var(--yellow);font-weight:900;letter-spacing:2px}.section-head h2{font-size:clamp(30px,4vw,44px);margin:8px 0 0}.section-head p{color:var(--muted);max-width:430px;line-height:1.6;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:190px}.card .num{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:2px}.card h3{font-size:21px;margin:16px 0 9px}.card p{color:var(--muted);line-height:1.65;margin:0}.news-card{padding:0;overflow:hidden}.news-art{height:130px;background:linear-gradient(135deg,#1b3d77,#182033 60%,#755b18);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:1000;letter-spacing:4px;color:rgba(255,255,255,.8)}.news-body{padding:22px}.tag{font-size:10px;color:var(--yellow);letter-spacing:1.5px;font-weight:900}.news-body h3{margin:10px 0}.news-body p{font-size:14px}
 .join{background:linear-gradient(120deg,rgba(52,120,246,.18),rgba(255,211,78,.08));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.joinbox{display:flex;align-items:center;justify-content:space-between;gap:25px}.joinbox h2{font-size:clamp(30px,4vw,44px);margin:8px 0}.joinbox p{color:var(--muted);max-width:600px;line-height:1.6}
@@ -20,44 +20,79 @@ footer{padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justi
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="logo">KR</span><span>KIEV RP</span></a>
-<nav class="links" id="links"><a href="#about">О проекте</a><a href="#news">Новости</a><a href="#features">Возможности</a><a href="#start">Начать игру</a></nav>
-<button class="menu" id="menu" aria-label="Открыть меню">МЕНЮ</button>
+<nav class="links" id="links"><a href="#about" data-i18n="nav_about">О проекте</a><a href="#news" data-i18n="nav_news">Новости</a><a href="#features" data-i18n="nav_features">Возможности</a><a href="#start" data-i18n="nav_start">Начать игру</a></nav>
+<div style="display:flex;align-items:center;gap:10px"><select class="lang-select" id="language" aria-label="Выбрать язык"><option value="ru">🇷🇺 Русский</option><option value="uk">🇺🇦 Українська</option></select><button class="menu" id="menu" aria-label="Открыть меню">МЕНЮ</button></div>
 </div></header>
 <main>
 <div class="hero"><div class="wrap"><div class="hero-inner">
-<div class="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
-<h1>WELCOME TO<br><span>KIEV RP</span></h1>
-<p>Добро пожаловать на официальный портал KIEV RP. Создай своего персонажа, найди своё место в городе и напиши собственную историю.</p>
-<div class="actions"><a class="btn primary" href="#start">НАЧАТЬ ИГРУ</a><a class="btn" href="#about">УЗНАТЬ О ПРОЕКТЕ</a></div>
-<div class="stats"><div class="stat"><strong>24/7</strong><small>Город открыт</small></div><div class="stat"><strong>RP</strong><small>Твоя история</small></div><div class="stat"><strong>∞</strong><small>Возможности</small></div></div>
+<div class="eyebrow" data-i18n="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+<h1><span data-i18n="welcome">WELCOME TO</span><br><span>KIEV RP</span></h1>
+<p data-i18n="hero_text">Добро пожаловать на официальный портал KIEV RP. Создай своего персонажа, найди своё место в городе и напиши собственную историю.</p>
+<div class="actions"><a class="btn primary" href="#start" data-i18n="btn_play">НАЧАТЬ ИГРУ</a><a class="btn" href="#about" data-i18n="btn_about">УЗНАТЬ О ПРОЕКТЕ</a></div>
+<div class="stats"><div class="stat"><strong>24/7</strong><small data-i18n="stat_city">Город открыт</small></div><div class="stat"><strong>RP</strong><small data-i18n="stat_story">Твоя история</small></div><div class="stat"><strong>∞</strong><small data-i18n="stat_options">Возможности</small></div></div>
 </div></div></div>
 <section id="about"><div class="wrap">
-<div class="section-head"><div><div class="kicker">О ПРОЕКТЕ</div><h2>Больше, чем просто игра</h2></div><p>KIEV RP — игровой roleplay-проект, где каждый игрок может выбрать свой путь и стать частью виртуального города.</p></div>
+<div class="section-head"><div><div class="kicker" data-i18n="about_kicker">О ПРОЕКТЕ</div><h2 data-i18n="about_title">Больше, чем просто игра</h2></div><p data-i18n="about_text">KIEV RP — игровой roleplay-проект, где каждый игрок может выбрать свой путь и стать частью виртуального города.</p></div>
 <div class="grid">
-<article class="card"><div class="num">01 / ROLEPLAY</div><h3>Живой город</h3><p>Создай персонажа, знакомься с другими игроками и развивай собственную историю.</p></article>
-<article class="card"><div class="num">02 / COMMUNITY</div><h3>Сообщество</h3><p>Общайся, участвуй в событиях и находи команду для совместной игры.</p></article>
-<article class="card"><div class="num">03 / EVENTS</div><h3>События</h3><p>Следи за новостями проекта и не пропускай важные объявления.</p></article>
+<article class="card"><div class="num">01 / ROLEPLAY</div><h3 data-i18n="card1_title">Живой город</h3><p data-i18n="card1_text">Создай персонажа, знакомься с другими игроками и развивай собственную историю.</p></article>
+<article class="card"><div class="num">02 / COMMUNITY</div><h3 data-i18n="card2_title">Сообщество</h3><p data-i18n="card2_text">Общайся, участвуй в событиях и находи команду для совместной игры.</p></article>
+<article class="card"><div class="num">03 / EVENTS</div><h3 data-i18n="card3_title">События</h3><p data-i18n="card3_text">Следи за новостями проекта и не пропускай важные объявления.</p></article>
 </div></div></section>
 <section id="news"><div class="wrap">
-<div class="section-head"><div><div class="kicker">ПОСЛЕДНИЕ ОБНОВЛЕНИЯ</div><h2>Новости проекта</h2></div><p>Здесь будут публиковаться новости, объявления администрации и информация о мероприятиях.</p></div>
+<div class="section-head"><div><div class="kicker" data-i18n="news_kicker">ПОСЛЕДНИЕ ОБНОВЛЕНИЯ</div><h2 data-i18n="news_title">Новости проекта</h2></div><p data-i18n="news_text">Здесь будут публиковаться новости, объявления администрации и информация о мероприятиях.</p></div>
 <div class="grid">
-<article class="card news-card"><div class="news-art">KIEV RP</div><div class="news-body"><div class="tag">ОБЪЯВЛЕНИЕ</div><h3>Добро пожаловать!</h3><p>Официальный сайт проекта KIEV RP открыт. Скоро здесь появятся свежие новости.</p></div></article>
-<article class="card news-card"><div class="news-art">COMMUNITY</div><div class="news-body"><div class="tag">СООБЩЕСТВО</div><h3>Будь частью проекта</h3><p>Следи за обновлениями и присоединяйся к игровому сообществу.</p></div></article>
-<article class="card news-card"><div class="news-art">UPDATE</div><div class="news-body"><div class="tag">СКОРО</div><h3>Новые возможности</h3><p>Раздел будет обновляться по мере развития проекта.</p></div></article>
+<article class="card news-card"><div class="news-art">KIEV RP</div><div class="news-body"><div class="tag">ОБЪЯВЛЕНИЕ</div><h3 data-i18n="news1_title">Добро пожаловать!</h3><p data-i18n="news1_text">Официальный сайт проекта KIEV RP открыт. Скоро здесь появятся свежие новости.</p></div></article>
+<article class="card news-card"><div class="news-art">COMMUNITY</div><div class="news-body"><div class="tag">СООБЩЕСТВО</div><h3 data-i18n="news2_title">Будь частью проекта</h3><p data-i18n="news2_text">Следи за обновлениями и присоединяйся к игровому сообществу.</p></div></article>
+<article class="card news-card"><div class="news-art">UPDATE</div><div class="news-body"><div class="tag">СКОРО</div><h3 data-i18n="news3_title">Новые возможности</h3><p data-i18n="news3_text">Раздел будет обновляться по мере развития проекта.</p></div></article>
 </div></div></section>
 <section id="features"><div class="wrap">
-<div class="section-head"><div><div class="kicker">ВОЗМОЖНОСТИ</div><h2>Выбери свой путь</h2></div></div>
+<div class="section-head"><div><div class="kicker" data-i18n="features_kicker">ВОЗМОЖНОСТИ</div><h2 data-i18n="features_title">Выбери свой путь</h2></div></div>
 <div class="grid">
-<article class="card"><div class="num">01</div><h3>Работа и развитие</h3><p>Развивай персонажа и открывай для себя новые игровые возможности.</p></article>
-<article class="card"><div class="num">02</div><h3>Команды и организации</h3><p>Объединяйся с другими игроками и участвуй в жизни игрового мира.</p></article>
-<article class="card"><div class="num">03</div><h3>Правила и поддержка</h3><p>Изучай правила проекта и обращайся к администрации через официальные каналы.</p></article>
+<article class="card"><div class="num">01</div><h3 data-i18n="feature1_title">Работа и развитие</h3><p data-i18n="feature1_text">Развивай персонажа и открывай для себя новые игровые возможности.</p></article>
+<article class="card"><div class="num">02</div><h3 data-i18n="feature2_title">Команды и организации</h3><p data-i18n="feature2_text">Объединяйся с другими игроками и участвуй в жизни игрового мира.</p></article>
+<article class="card"><div class="num">03</div><h3 data-i18n="feature3_title">Правила и поддержка</h3><p data-i18n="feature3_text">Изучай правила проекта и обращайся к администрации через официальные каналы.</p></article>
 </div></div></section>
-<section class="join" id="start"><div class="wrap joinbox"><div><div class="kicker">ТВОЙ СЛЕДУЮЩИЙ ШАГ</div><h2>Готов войти в город?</h2><p>Добавь сюда реальные ссылки на игру, Discord и форум, чтобы игроки могли перейти к нужным разделам.</p></div><a class="btn primary" href="mailto:admin@example.com">СВЯЗАТЬСЯ С АДМИНИСТРАЦИЕЙ</a></div></section>
+<section class="join" id="start"><div class="wrap joinbox"><div><div class="kicker" data-i18n="join_kicker">ТВОЙ СЛЕДУЮЩИЙ ШАГ</div><h2 data-i18n="join_title">Готов войти в город?</h2><p data-i18n="join_text">Добавь сюда реальные ссылки на игру, Discord и форум, чтобы игроки могли перейти к нужным разделам.</p></div><a class="btn primary" href="mailto:admin@example.com" data-i18n="join_button">СВЯЗАТЬСЯ С АДМИНИСТРАЦИЕЙ</a></div></section>
 </main>
-<footer><div class="wrap foot"><span>© 2026 KIEV RP. Все права защищены.</span><span>Неофициальный фанатский игровой портал.</span></div></footer>
+<footer><div class="wrap foot"><span data-i18n="copyright">© 2026 KIEV RP. Все права защищены.</span><span data-i18n="footer_note">Неофициальный фанатский игровой портал.</span></div></footer>
 <script>
 const menu=document.getElementById('menu'),links=document.getElementById('links');
 menu.addEventListener('click',()=>links.classList.toggle('open'));
 links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+const translations = {
+ru: {
+nav_about:"О проекте",nav_news:"Новости",nav_features:"Возможности",nav_start:"Начать игру",
+eyebrow:"ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ",welcome:"WELCOME TO",hero_text:"Добро пожаловать на официальный портал KIEV RP. Создай своего персонажа, найди своё место в городе и напиши собственную историю.",
+btn_play:"НАЧАТЬ ИГРУ",btn_about:"УЗНАТЬ О ПРОЕКТЕ",stat_city:"Город открыт",stat_story:"Твоя история",stat_options:"Возможности",
+about_kicker:"О ПРОЕКТЕ",about_title:"Больше, чем просто игра",about_text:"KIEV RP — игровой roleplay-проект, где каждый игрок может выбрать свой путь и стать частью виртуального города.",
+card1_title:"Живой город",card1_text:"Создай персонажа, знакомься с другими игроками и развивай собственную историю.",card2_title:"Сообщество",card2_text:"Общайся, участвуй в событиях и находи команду для совместной игры.",card3_title:"События",card3_text:"Следи за новостями проекта и не пропускай важные объявления.",
+news_kicker:"ПОСЛЕДНИЕ ОБНОВЛЕНИЯ",news_title:"Новости проекта",news_text:"Здесь будут публиковаться новости, объявления администрации и информация о мероприятиях.",
+news1_title:"Добро пожаловать!",news1_text:"Официальный сайт проекта KIEV RP открыт. Скоро здесь появятся свежие новости.",news2_title:"Будь частью проекта",news2_text:"Следи за обновлениями и присоединяйся к игровому сообществу.",news3_title:"Новые возможности",news3_text:"Раздел будет обновляться по мере развития проекта.",
+features_kicker:"ВОЗМОЖНОСТИ",features_title:"Выбери свой путь",feature1_title:"Работа и развитие",feature1_text:"Развивай персонажа и открывай для себя новые игровые возможности.",feature2_title:"Команды и организации",feature2_text:"Объединяйся с другими игроками и участвуй в жизни игрового мира.",feature3_title:"Правила и поддержка",feature3_text:"Изучай правила проекта и обращайся к администрации через официальные каналы.",
+join_kicker:"ТВОЙ СЛЕДУЮЩИЙ ШАГ",join_title:"Готов войти в город?",join_text:"Добавь сюда реальные ссылки на игру, Discord и форум, чтобы игроки могли перейти к нужным разделам.",join_button:"СВЯЗАТЬСЯ С АДМИНИСТРАЦИЕЙ",copyright:"© 2026 KIEV RP. Все права защищены.",footer_note:"Неофициальный фанатский игровой портал."
+},
+uk: {
+nav_about:"Про проєкт",nav_news:"Новини",nav_features:"Можливості",nav_start:"Почати гру",
+eyebrow:"ТВОЯ ІСТОРІЯ ПОЧИНАЄТЬСЯ ТУТ",welcome:"WELCOME TO",hero_text:"Ласкаво просимо на офіційний портал KIEV RP. Створи свого персонажа, знайди своє місце в місті та напиши власну історію.",
+btn_play:"ПОЧАТИ ГРУ",btn_about:"ДІЗНАТИСЯ ПРО ПРОЄКТ",stat_city:"Місто відкрите",stat_story:"Твоя історія",stat_options:"Можливості",
+about_kicker:"ПРО ПРОЄКТ",about_title:"Більше, ніж просто гра",about_text:"KIEV RP — ігровий roleplay-проєкт, де кожен гравець може обрати свій шлях і стати частиною віртуального міста.",
+card1_title:"Живе місто",card1_text:"Створи персонажа, знайомся з іншими гравцями та розвивай власну історію.",card2_title:"Спільнота",card2_text:"Спілкуйся, бери участь у подіях і знаходь команду для спільної гри.",card3_title:"Події",card3_text:"Стеж за новинами проєкту та не пропускай важливі оголошення.",
+news_kicker:"ОСТАННІ ОНОВЛЕННЯ",news_title:"Новини проєкту",news_text:"Тут публікуватимуться новини, оголошення адміністрації та інформація про заходи.",
+news1_title:"Ласкаво просимо!",news1_text:"Офіційний сайт проєкту KIEV RP відкрито. Незабаром тут з'являться нові новини.",news2_title:"Стань частиною проєкту",news2_text:"Стеж за оновленнями та приєднуйся до ігрової спільноти.",news3_title:"Нові можливості",news3_text:"Розділ оновлюватиметься в міру розвитку проєкту.",
+features_kicker:"МОЖЛИВОСТІ",features_title:"Обери свій шлях",feature1_title:"Робота та розвиток",feature1_text:"Розвивай персонажа та відкривай для себе нові ігрові можливості.",feature2_title:"Команди й організації",feature2_text:"Об'єднуйся з іншими гравцями та бери участь у житті ігрового світу.",feature3_title:"Правила та підтримка",feature3_text:"Вивчай правила проєкту та звертайся до адміністрації через офіційні канали.",
+join_kicker:"ТВІЙ НАСТУПНИЙ КРОК",join_title:"Готовий увійти до міста?",join_text:"Додай сюди справжні посилання на гру, Discord і форум, щоб гравці могли перейти до потрібних розділів.",join_button:"ЗВ'ЯЗАТИСЯ З АДМІНІСТРАЦІЄЮ",copyright:"© 2026 KIEV RP. Усі права захищено.",footer_note:"Неофіційний фанатський ігровий портал."
+}
+};
+const language=document.getElementById('language');
+function setLanguage(lang){
+ const dict=translations[lang]||translations.ru;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+   const key=el.getAttribute('data-i18n');
+   if(dict[key]) el.textContent=dict[key];
+ });
+}
+language.addEventListener('change',e=>setLanguage(e.target.value));
+setLanguage('ru');
 </script>
 </body></html>
